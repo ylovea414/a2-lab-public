@@ -1,0 +1,61 @@
+.device-exhibit { margin: 18px auto 32px; width: min(100%, 1380px); font: 14px/1.5 system-ui, sans-serif; }
+.device-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
+.device-heading p { color: #d3b9e0; margin: 0 0 6px; font-size: .73rem; letter-spacing: .13em; text-transform: uppercase; }
+.device-heading h2 { color: #fbf5ff; margin: 0; font: clamp(2.2rem, 6.2vw, 5.8rem)/1 Georgia, serif; letter-spacing: -.055em; }
+.device-heading a { color: #ead4f1; text-underline-offset: .28em; white-space: nowrap; }
+.device-viewport { position: relative; isolation: isolate; overflow: hidden; border-radius: 18px;
+  height: clamp(320px, 62vh, 740px); border: 1px solid #b18bbc75;
+  background: radial-gradient(ellipse at 46% 40%, #a189ae, #675474 60%, #332841); }
+.device-viewport canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.device-viewport canvas:active { cursor: grabbing; }
+.device-model-status:not(:empty), .device-retry { position: absolute; z-index: 3; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; margin: 0; }
+.device-retry { top: calc(50% + 48px); }
+.device-viewport[data-renderer="lost"]::after { content: '三维渲染正在恢复'; position: absolute; z-index: 3; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.device-angles { position: absolute; z-index: 2; top: 12px; right: 12px; display: flex; padding: 4px; gap: 4px; border-radius: 8px; background: #261c30eb; }
+.device-exhibit button { font: inherit; border: 1px solid #c6aad66a; outline: none; border-radius: 7px; padding: .35em .67em; background: #2d223a; color: #f8efff; cursor: pointer; }
+.device-exhibit button:hover { background: #554064; }
+.device-exhibit :is(button, a, input):focus-visible { outline: 2px solid #f2d8ff; outline-offset: 3px; }
+.device-exhibit button[aria-pressed="true"] { color: #281836; background: #eeddf5; border-color: #eeddf5; }
+.device-angles button { font-size: .76rem; border-color: transparent; }
+.device-operations { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; align-items: center; }
+.device-operations label { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; color: #e5d0ed; }
+.device-hint { margin: 8px 0 0; color: #cbb9d5; font-size: .76rem; }
+#lens-gallery { margin: 0 auto; width: min(100%,1380px); }
+#lens-gallery h2 { margin: 0 0 10px; font: 1.45rem Georgia, serif; color: #f1e1f8; }
+#lens #lens-empty { margin: 16px 0; text-align: left; }
+@media (max-width: 610px) {
+  .device-viewport { height: clamp(290px, 53vh, 490px); }
+  .device-operations label { margin: 0; }
+  .device-heading { margin-bottom: 12px; }
+}
+#mini-computer {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  box-sizing: border-box; margin: 0; border: 0; outline: 0; overflow: auto;
+  padding: clamp(14px, 4.4vw, 65px);
+  background: radial-gradient(ellipse at 35% 20%, #2c213c, #161123 68%);
+  color: #f7e8ff; color-scheme: dark;
+}
+#mini-computer::backdrop { background: #161123; }
+#mini-computer .device-exhibit { margin-block: 0 18px; }
+#mini-viewport { background: radial-gradient(ellipse at 48% 36%, #aa94ab, #695674 60%, #372b48); }
+#mini-viewport .device-angles button { white-space: nowrap; }
+#mini-close { white-space: nowrap; }
+@media (max-width: 430px) {
+  #mini-title { font-size: clamp(1.7rem, 8.4vw, 2.35rem); }
+  #mini-viewport .device-angles { top: 9px; right: 9px; gap: 2px; }
+  #mini-viewport .device-angles button { padding-inline: .46em; }
+}
+
+#lens .venue-audio-toggle, #records .venue-audio-toggle, #mini-computer .venue-audio-toggle {
+  box-sizing: border-box; font: inherit; color: #ead6f8; background: #d7b5ee0c;
+  border: 1px solid #e3caed47; border-radius: 7px; padding: .38em .69em; cursor: pointer; white-space: nowrap;
+}
+#lens .venue-audio-toggle[aria-pressed="true"],
+#records .venue-audio-toggle[aria-pressed="true"], #mini-computer .venue-audio-toggle[aria-pressed="true"] {
+  background: #e5cdf5; color: #291935; border-color: #e5cdf5;
+}
+.venue-audio-toggle:focus-visible { outline: 2px solid #f2ceff; outline-offset: 3px; }
+.r01-header-actions, .device-header-actions { display: flex; flex-wrap: wrap; justify-content: end; align-items: center; gap: 6px; }
+.device-exhibit [hidden] { display: none !important; }
+.device-settings { margin-top: 10px; }
+.device-settings label { margin-right: 14px; }

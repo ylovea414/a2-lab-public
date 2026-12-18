@@ -1,0 +1,250 @@
+/* Full-viewport collections. Existing renderers still own all model transforms. */
+:is(#records,#lens,#mini-computer) {
+  --room-edge: clamp(15px, 3.1vw, 46px);
+  --room-ink: #fcf2ff;
+  position: fixed; inset: 0; margin: 0; padding: 0;
+  width: 100%; height: 100%; height: 100dvh; max-width: none; max-height: none;
+  border: 0; overflow: hidden; isolation: isolate; color: var(--room-ink);
+  font: 14px/1.5 system-ui, sans-serif;
+}
+#records { background: radial-gradient(ellipse at 48% 46%, #9572a4 0, #614574 39%, #352342 68%, #1a1325 100%); }
+#lens { background: radial-gradient(ellipse at 49% 42%, #c9aebb 0, #8d769e 37%, #514263 68%, #251d36 100%); }
+#mini-computer { background: radial-gradient(ellipse at 47% 46%, #bba09d 0, #826984 37%, #503b61 66%, #23182e 100%); }
+
+#records .r01-room, #records .r01-layout, #records .r01-bench,
+#lens #buncam, #mini-computer .device-exhibit {
+  position: static; display: block; padding: 0; margin: 0; width: auto;
+}
+:is(#r01-viewport,#buncam-viewport,#mini-viewport) {
+  position: absolute; inset: 40px 0 45px; width: 100%; height: auto;
+  border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+:is(#r01-viewport,#buncam-viewport,#mini-viewport) canvas {
+  width: 100%; height: 100%; touch-action: none;
+}
+
+.immersive-plaque {
+  position: absolute; top: max(22px,env(safe-area-inset-top)); left: var(--room-edge);
+  z-index: 3; padding: 9px 13px 10px; border: 1px solid #ead6f655;
+  border-radius: 6px; background: #20172a9e; box-shadow: 0 4px 18px #24172b33;
+}
+.immersive-plaque :is(p,span) {
+  display: block; margin: 0 0 4px; font: 9px/1.2 system-ui,sans-serif;
+  letter-spacing: .18em; text-transform: uppercase; color: #e0c6ed;
+}
+:is(#records,#lens,#mini-computer) .immersive-plaque :is(h1,h2) {
+  margin: 0; font: 20px/1.05 Georgia,serif; letter-spacing: 0; color: #fff6fd;
+}
+#records .r01-header, #lens .lens-header, #mini-computer .device-heading {
+  position: static; margin: 0;
+}
+#lens > .lens-header > h1 {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+#records .r01-header-actions, #lens > .lens-header > div, #mini-computer .device-header-actions {
+  position: absolute; z-index: 4; right: var(--room-edge);
+  top: max(24px,env(safe-area-inset-top)); display: flex; align-items: center; gap: 6px;
+}
+:is(#records-close,#lens-close,#mini-close,#mini-focus) {
+  border: 1px solid #e9d0f25c; border-radius: 22px;
+  background: #251a31d9; color: #fff1fd; font: inherit; padding: .45em .85em; cursor: pointer;
+}
+.immersive-toolbar {
+  position: absolute; z-index: 4; right: var(--room-edge);
+  bottom: max(25px,env(safe-area-inset-bottom)); display: flex; align-items: end; gap: 7px;
+}
+.immersive-drawer > summary {
+  list-style: none; border: 1px solid #ecd2fc52; border-radius: 22px;
+  background: #251a31e8; padding: .45em .85em; color: #fff0fc; cursor: pointer; white-space: nowrap;
+}
+.immersive-drawer > summary::-webkit-details-marker { display: none; }
+.immersive-drawer > summary::after { content: ' +'; color: #ddbee9; padding-left: .25em; }
+.immersive-drawer[open] > summary { background: #e9d2f1; color: #2b1b38; }
+.immersive-drawer[open] > summary::after { content: ' −'; color: #634572; }
+.immersive-drawer > summary:focus-visible { outline: 2px solid #fff1ff; outline-offset: 3px; }
+.immersive-panel {
+  position: absolute; right: 0; bottom: calc(100% + 10px);
+  width: min(430px, calc(100vw - 2 * var(--room-edge)));
+  box-sizing: border-box; max-height: min(65dvh, 520px); overflow: auto; overscroll-behavior: contain;
+  border: 1px solid #ddc0ec68; border-radius: 14px; padding: 15px;
+  color: #f6e8fb; background: #291d35f5; box-shadow: 0 14px 38px #10091b66;
+}
+#records .r01-views, :is(#lens,#mini-computer) .device-angles {
+  position: static; width: fit-content; max-width: 100%; flex-wrap: wrap;
+  padding: 0; gap: 4px; background: transparent;
+}
+.immersive-panel .device-operations label { margin-inline-start: 0; }
+#records .r01-console { margin-top: 8px; }
+#records .r01-console label { margin-left: 0; }
+#records .r01-shelf { border: 1px solid #ddc0ec68; padding: 15px; }
+#records .r01-sleeves {
+  display: flex; overflow-x: auto; overflow-y: hidden; gap: 9px; max-height: none;
+  scroll-snap-type: x proximity; padding-bottom: 10px; margin-bottom: 6px;
+}
+#records .r01-sleeve {
+  flex: 0 0 96px; height: 96px; border-radius: 3px; scroll-snap-align: start;
+  box-shadow: 0 4px 8px #10091b66;
+}
+#records .r01-sleeve[aria-pressed="true"] { box-shadow: inset 0 0 0 1px #f0d6ff; }
+#lens-gallery { width: min(490px, calc(100vw - 2 * var(--room-edge))); }
+#lens-gallery #lens-stage { height: min(34dvh, 275px); }
+#lens-gallery .lens-tile img { box-sizing: border-box; background: #f8ebf2; padding: 9px 9px 22px; }
+#lens #lens-view { z-index: 8; }
+:is(#r01-deck-status,#buncam-feedback,#mini-feedback) {
+  position: absolute; z-index: 2; left: var(--room-edge); bottom: 29px;
+  margin: 0; color: #f9e7fa; font-size: .74rem; max-width: min(52vw, 540px);
+  text-shadow: 0 1px 6px #211328;
+}
+#records .r01-hint, #buncam > p.device-hint:not([id]), #mini-computer p.device-hint:not([id]) { display: none; }
+@media (max-width: 680px) {
+  :is(#r01-viewport,#buncam-viewport,#mini-viewport) { inset: 15% 0 17%; }
+  .immersive-toolbar { bottom: max(18px,env(safe-area-inset-bottom)); }
+  .immersive-panel { max-height: 48dvh; }
+  :is(#r01-deck-status,#buncam-feedback,#mini-feedback) { bottom: 66px; max-width: calc(100% - 2 * var(--room-edge)); }
+  #records .r01-sleeve { flex-basis: 87px; height: 87px; }
+  :is(#records-close,#lens-close,#mini-close,#mini-focus), .immersive-drawer > summary { min-height: 42px; box-sizing: border-box; }
+  .immersive-drawer > summary { display: flex; align-items: center; }
+  #lens > .lens-header > div, #records .r01-header-actions, #mini-computer .device-header-actions { flex-direction: column-reverse; align-items: end; }
+}
+.immersive-panel [hidden] { display: none !important; }
+
+/* Quiet chrome. The full button area stays available even when only its icon is drawn. */
+:is(#records,#lens,#mini-computer) .immersive-plaque {
+  padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  text-shadow: 0 1px 9px #170c21aa;
+}
+:is(#records,#lens,#mini-computer) .immersive-plaque :is(p,span) { color: #faeaff; }
+:is(#records-close,#lens-close,#mini-close) {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 0 7px; border: 0; border-radius: 0; background: none;
+  color: #fff1fb; text-shadow: 0 1px 8px #170c21ba;
+}
+:is(#records-close,#lens-close,#mini-close):hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.immersive-toolbar { --tool-size: 44px; --tool-gap: 6px; gap: var(--tool-gap); }
+
+:is(#records,#lens,#mini-computer) :is(.immersive-drawer > summary,#mini-focus,.venue-audio-toggle) {
+  display: grid; place-items: center; box-sizing: border-box;
+  width: 44px; height: 44px; min-height: 44px; padding: 0;
+  color: #f5e2fa; background: transparent; border: 0; border-radius: 0;
+  box-shadow: none; font-size: 0; line-height: 0; cursor: pointer;
+}
+:is(#records,#lens,#mini-computer) :is(.immersive-drawer > summary,#mini-focus,.venue-audio-toggle)::after {
+  content: ''; display: block; width: 21px; height: 21px;
+  padding: 0; background: currentColor;
+  mask: var(--tool-icon) center / contain no-repeat;
+}
+.immersive-drawer > summary {
+  --tool-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3Cpath stroke-width='2.9' d='M8 6h.01m8 6h.01m-6 6h.01'/%3E%3C/svg%3E");
+}
+.immersive-drawer:has(.r01-shelf) > summary {
+  --tool-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.45'%3E%3Crect x='3.5' y='3.5' width='17' height='17' rx='1'/%3E%3Ccircle cx='12' cy='12' r='5.4'/%3E%3Ccircle cx='12' cy='12' r='1.4'/%3E%3C/svg%3E");
+}
+.immersive-drawer:has(#lens-gallery) > summary {
+  --tool-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.45' stroke-linejoin='round'%3E%3Crect x='3.5' y='4.5' width='17' height='15' rx='1'/%3E%3Cpath d='m4 16 4.5-5 4 4 2.5-3 5 5'/%3E%3Ccircle cx='15.5' cy='8.5' r='1'/%3E%3C/svg%3E");
+}
+#mini-focus {
+  --tool-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='18' height='12' rx='1.5'/%3E%3Cpath d='M9 20h6m-3-3.5V20m-3-8 2-2-2-2m5 4h2'/%3E%3C/svg%3E");
+}
+:is(#records,#lens,#mini-computer) .venue-audio-toggle {
+  position: fixed; z-index: 5; right: calc(var(--room-edge) + 100px);
+  bottom: max(25px,env(safe-area-inset-bottom));
+  --tool-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l4 3V6L8 9H4Zm12 1 5 5m0-5-5 5'/%3E%3C/svg%3E");
+}
+:is(#records,#lens,#mini-computer) .venue-audio-toggle[aria-pressed="true"] {
+  --tool-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l4 3V6L8 9H4Zm12 0a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10'/%3E%3C/svg%3E");
+}
+:is(#records,#lens,#mini-computer) :is(.immersive-drawer > summary,#mini-focus,.venue-audio-toggle):hover {
+  color: #fff; background: transparent; filter: drop-shadow(0 0 6px #eac4ffc2);
+}
+:is(#records,#lens,#mini-computer) :is(.immersive-drawer[open] > summary,#mini-focus[aria-pressed="true"],.venue-audio-toggle[aria-pressed="true"]) {
+  color: #fff9ff; background: transparent; border: 0; filter: drop-shadow(0 0 5px #e0a5e8bd);
+}
+:is(#records,#lens,#mini-computer) :is(.immersive-drawer > summary,#mini-focus,.venue-audio-toggle):focus-visible,
+:is(#records-close,#lens-close,#mini-close):focus-visible {
+  outline: 1px solid #f8dcff; outline-offset: 1px;
+}
+@media (max-width: 680px) {
+  :is(#records,#lens,#mini-computer) .venue-audio-toggle { bottom: max(18px,env(safe-area-inset-bottom)); }
+}
+:is(#records,#lens,#mini-computer) :is(#records-close,#lens-close,#mini-close),
+:is(#records,#lens,#mini-computer) :is(#records-close,#lens-close,#mini-close):hover {
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+.owner-guest-link { color:#f9e8fb; text-underline-offset:4px; font-size:.79rem; }
+.collection-import-sheet { width:min(670px,calc(100vw - 24px)); height:min(760px,calc(100dvh - 32px));
+ max-width:none; max-height:none; border:1px solid #cbb0d7; border-radius:12px; padding:10px;
+ background:#f9f1f8; color:#3d2a51; box-sizing:border-box; }
+.collection-import-sheet::backdrop { background:#170e24a5; }
+.collection-import-sheet iframe { display:block; width:100%; height:calc(100% - 38px); border:0; }
+.collection-import-sheet > button { margin-bottom:6px; background:#452d5d; color:#fff; }
+
+/* The collection sits below the camera; browsing modes can expand on demand. */
+#lens-gallery {
+  position: fixed;
+  inset: auto var(--room-edge) max(69px, calc(env(safe-area-inset-bottom) + 58px));
+  width: auto;
+  max-height: min(38dvh, 310px);
+  padding: 8px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(transparent, #281b36b8);
+  box-shadow: none;
+}
+#lens-gallery > button { float: right; }
+#lens-gallery button, #lens-gallery summary {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #fff2fd;
+  min-height: 34px;
+  cursor: pointer;
+}
+#lens-gallery :is(button, summary):is(:hover, :focus-visible, [aria-pressed="true"]) {
+  background: #fff2ff18;
+}
+#lens-gallery :is(#lens-status, #lens-empty) { margin: 6px 0; padding-inline: 8px; }
+#lens-gallery .lens-filter-panel { margin-inline-start: auto; }
+#lens-gallery .lens-filter-panel[open] { flex-basis: 100%; }
+#lens-filmstrip {
+  position: relative;
+  display: flex;
+  gap: 9px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding: 4px 8px 6px;
+  scroll-snap-type: x proximity;
+  scrollbar-color: #d8b9de transparent;
+}
+#lens-filmstrip[hidden], #lens-gallery #lens-stage[hidden] { display: none; }
+#lens-filmstrip button {
+  flex: 0 0 clamp(72px, 10vw, 140px);
+  padding: 0;
+  scroll-snap-align: start;
+}
+#lens-filmstrip img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  background: #e8d8e9;
+}
+#lens-filmstrip button[aria-current="true"] img { box-shadow: inset 0 0 0 1px #fff; }
+#lens-gallery #lens-stage { height: min(23dvh, 220px); }
+#lens-gallery.lens-expanded {
+  inset: max(76px, calc(env(safe-area-inset-top) + 68px)) var(--room-edge)
+    max(69px, calc(env(safe-area-inset-bottom) + 58px));
+  max-height: none;
+  padding: 14px;
+  background: #291e36f7;
+}
+#lens-gallery.lens-expanded #lens-stage { height: max(160px, calc(100dvh - 310px)); }
+#lens #lens-view { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+#lens #lens-view:not([hidden]) { display: grid; }
+#lens #lens-photo-scroll { height: auto; min-height: 0; }
+@media (max-width:680px) {
+  #lens-gallery { bottom: max(59px, calc(env(safe-area-inset-bottom) + 50px)); }
+  #lens-gallery.lens-expanded { bottom: max(59px, calc(env(safe-area-inset-bottom) + 50px)); }
+}

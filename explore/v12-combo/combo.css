@@ -1,0 +1,8 @@
+#combo-slots { display: flex; gap: 9px; margin: 10px 0; }
+#combo-slots label { display: grid; justify-items: center; gap: 2px; margin: 0; font-size: 11px; color: var(--secondary); }
+#maker #combo-slots input { width: 39px; height: 27px; padding: 2px; cursor: pointer; }
+#combo-slots label.combo-selected, #combo-slots label[data-feeding] { color: var(--accent); }
+#maker #combo-slots label[data-feeding] input { border-color: var(--accent); }
+.combo-assignments { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.combo-assignments label { margin: 0; font-size: 11px; }
+#combo-current { margin: 8px 0 0; min-height: 20px; font-size: 12px; }

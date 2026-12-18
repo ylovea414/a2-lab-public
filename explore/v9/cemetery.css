@@ -1,0 +1,32 @@
+#cemetery-toggle[aria-pressed="true"] { color: #e0d5ea; }
+.time-active #cemetery-toggle, .playground-active #cemetery-toggle,
+.cemetery-active #menu button:disabled { opacity: .35; pointer-events: none; }
+#cemetery-hud {
+  position: fixed;
+  z-index: 5;
+  bottom: 70px;
+  left: 50%;
+  width: min(650px, calc(100% - 28px));
+  transform: translateX(-50%);
+  color: #d4cbdc;
+  text-align: center;
+  font: 12px/1.55 var(--font);
+}
+#cemetery-hud strong { font-weight: 600; margin-right: 9px; }
+#cemetery-message { margin: 0; color: #b2a9bd; }
+.cemetery-active.detail-open #cemetery-hud { display: none; }
+.cemetery-active .element:not(.cemetery-tomb) { filter: saturate(.3) brightness(.62) !important; pointer-events: none !important; }
+.cemetery-active .element:not(.cemetery-tomb) .details { visibility: hidden; }
+.element.cemetery-tomb { background: #41394f !important; border-color: #d5cada99; border-radius: 34px 34px 4px 4px; box-shadow: 0 0 13px #bcacd228; }
+.element.cemetery-restart { background: #62516f !important; border-color: #eedbf7; box-shadow: 0 0 24px #e1bff480; }
+.cemetery-fields { margin: 22px 0; }
+.cemetery-fields dt { color: var(--ink); font-weight: 600; }
+.cemetery-fields dd { margin: 2px 0 12px; color: var(--secondary); }
+#cemetery-dialog form { display: grid; gap: 5px; margin: 14px 0; }
+#cemetery-dialog select { background: #271f32; color: var(--ink); border: 1px solid var(--line); padding: 6px; }
+#cemetery-dialog button:disabled, #detail button:disabled { opacity: .5; }
+@media (max-width: 660px) {
+  #menu { flex-wrap: wrap; gap: 0; }
+  #menu button { padding-inline: 5px; }
+  #cemetery-hud { bottom: 90px; }
+}

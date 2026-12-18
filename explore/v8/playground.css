@@ -1,0 +1,27 @@
+#playground-toggle[aria-pressed="true"] { color: var(--accent); }
+#playground-hint {
+  position: fixed;
+  z-index: 4;
+  bottom: 61px;
+  width: 100%;
+  text-align: center;
+  color: var(--secondary);
+  font: 11px var(--font);
+  pointer-events: none;
+}
+.playground-active #menu button:disabled { opacity: .3; }
+.playground-active .element.auxiliary,
+.playground-active .element.project:not(.experiment) {
+  filter: brightness(.45) !important;
+  pointer-events: none !important;
+}
+.element.experiment { background: #503c66 !important; }
+.playground-active .element.project:not(.experiment) .details { visibility: hidden; }
+.detail-open #playground-hint { display: none; }
+@media (max-width: 560px) {
+  #menu { gap: 0; flex-wrap: wrap; }
+  #menu button { padding-inline: 4px; }
+  #menu .layouts { gap: 0; }
+  #playground-hint { bottom: 81px; }
+}
+.time-active #playground-toggle { opacity: .4; pointer-events: none; }

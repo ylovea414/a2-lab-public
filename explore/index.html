@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head><meta name="robots" content="noindex, nofollow">
+		<title>A² Lab — Public Explore</title>
+		<meta charset="utf-8">
+<link rel="icon" href="data:,">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta property="og:title" content="A² Lab — 创意元素周期表">
+		<meta property="og:type" content="website">
+		<link type="text/css" rel="stylesheet" href="main.css">
+		<style>
+            body { background: #100D1C; color: #F8F3FF; }
+            .element.project { border-color: rgba(244,169,208,.65); box-shadow: 0 0 12px rgba(185,160,255,.2); }
+            .element.project .symbol, .element.project .details { color: #F8F3FF; }
+			a {
+				color: #D8C7FF;
+			}
+
+			#menu {
+				position: absolute;
+				bottom: 20px;
+				width: 100%;
+				text-align: center;
+			}
+
+			.element {
+				width: 120px;
+				height: 160px;
+				box-shadow: 0px 0px 12px rgba(185,160,255,0.12);
+				border: 1px solid rgba(216,199,255,0.24);
+				font-family: Helvetica, sans-serif;
+				text-align: center;
+				line-height: normal;
+				cursor: default;
+			}
+
+			.element:hover {
+				box-shadow: 0px 0px 12px rgba(244,169,208,0.22);
+				border: 1px solid rgba(216,199,255,0.75);
+			}
+
+				.element .number {
+					position: absolute;
+					top: 20px;
+					right: 20px;
+					font-size: 12px;
+					color: rgba(216,199,255,0.75);
+				}
+
+				.element .symbol {
+					position: absolute;
+					top: 40px;
+					left: 0px;
+					right: 0px;
+					font-size: 60px;
+					font-weight: bold;
+					color: rgba(248,243,255,0.68);
+					text-shadow: 0 0 10px rgba(185,160,255,0.18);
+				}
+
+				.element .details {
+					position: absolute;
+					bottom: 15px;
+					left: 0px;
+					right: 0px;
+					font-size: 12px;
+					color: rgba(216,199,255,0.75);
+				}
+
+			button {
+				color: rgba(216,199,255,0.75);
+				background: transparent;
+				outline: 1px solid rgba(216,199,255,0.75);
+				border: 0px;
+				padding: 5px 10px;
+				cursor: pointer;
+			}
+
+			button:hover {
+				background-color: rgba(185,160,255,0.12);
+			}
+
+			button:active {
+				color: #100D1C;
+				background-color: rgba(244,169,208,0.22);
+			}
+		.genesis #container, .genesis #container * { pointer-events: none !important; }
+</style>
+<link rel="stylesheet" href="v4/style.css">
+<link rel="stylesheet" href="v5/style.css">
+<link rel="stylesheet" href="v6/archive.css">
+<link rel="stylesheet" href="v7/timeline.css">
+<link rel="stylesheet" href="v8/playground.css">
+<link rel="stylesheet" href="v9/cemetery.css">
+
+<link rel="stylesheet" href="v11/lens.css">
+<link rel="stylesheet" href="v12/maker.css">
+<link rel="stylesheet" href="v12-nav/navigation.css">
+<link rel="stylesheet" href="v12-combo/combo.css">
+<link rel="stylesheet" href="v13/models.css">
+<link rel="stylesheet" href="v13/models.css">
+	<link rel="stylesheet" href="v16/light.css">
+<link rel="stylesheet" href="v16/records.css">
+<link rel="stylesheet" href="v16/device.css">
+<link rel="stylesheet" href="v16/immersive.css">
+</head>
+	<body>
+
+		<header id="brand-bar">
+  <div class="wordmark"><span>A<sup>2</sup></span> <span>LAB</span></div>
+  <div class="brand-actions">
+    <nav aria-label="Primary"><a href="/a2-lab-public/">Home</a> <a href="/a2-lab-public/work/">Work</a> <a href="/a2-lab-public/interview/">Interview</a></nav>
+    <a href="?genesis=1">Genesis</a>
+    <button id="about-toggle" aria-haspopup="dialog">About</button>
+    <button id="sound-toggle" aria-pressed="false">声音：关</button>
+  </div>
+</header>
+<canvas id="atmosphere" aria-hidden="true"></canvas><button id="genesis-skip" hidden style="position:fixed;z-index:40">跳过开场 ↗</button><div id="morph-bar" hidden><span id="morph-label"></span><span id="morph-case"></span><button id="morph-return">返回原布局 ↩</button></div><p id="secret-caption" hidden>你找到一颗微光。</p><p id="explore-status" role="status" style="position:fixed;top:56px;left:20px;z-index:4"></p><div id="container"></div>
+		<nav id="menu" class="tier-menu" aria-label="A² Lab 场馆导航">
+<div class="tier-primary" role="tablist" aria-label="场馆分类">
+<button id="nav-portfolio" type="button" role="tab" aria-controls="nav-panel-portfolio" aria-selected="true" tabindex="0">Portfolio</button>
+<button id="nav-playground" type="button" role="tab" aria-controls="nav-panel-playground" aria-selected="false" tabindex="-1">Playground</button>
+<button id="nav-archive" type="button" role="tab" aria-controls="nav-panel-archive" aria-selected="false" tabindex="-1">Archive</button>
+<button id="nav-collections" type="button" role="tab" aria-controls="nav-panel-collections" aria-selected="false" tabindex="-1">Collections</button>
+</div>
+<div class="tier-secondary layouts" id="nav-panel-portfolio" role="tabpanel" aria-labelledby="nav-portfolio">
+<button id="table" aria-pressed="true">A²</button>
+<button id="sphere">Sphere</button>
+<button id="helix">Helix</button>
+<button id="grid">Grid</button>
+<button id="index-toggle" aria-haspopup="dialog">Index</button>
+</div>
+<div class="tier-secondary" id="nav-panel-playground" role="tabpanel" aria-labelledby="nav-playground" hidden>
+<button id="playground-toggle" type="button" aria-pressed="false">Experiments</button>
+<button id="maker-toggle" type="button" aria-haspopup="dialog">Maker Studio · 虚拟 A1</button>
+</div>
+<div class="tier-secondary" id="nav-panel-archive" role="tabpanel" aria-labelledby="nav-archive" hidden>
+<button id="time-toggle" type="button" aria-expanded="false" aria-controls="time-machine">Time Machine</button>
+<button id="cemetery-toggle" type="button" aria-pressed="false">Cemetery</button>
+</div>
+<div class="tier-secondary" id="nav-panel-collections" role="tabpanel" aria-labelledby="nav-collections" hidden>
+<button id="records-toggle" type="button" aria-haspopup="dialog">Records</button>
+<button id="lens-toggle" type="button" aria-haspopup="dialog">Lens</button>
+<button id="mini-toggle" type="button" aria-haspopup="dialog">Mini Computer</button>
+</div>
+</nav>
+
+		<script type="importmap">
+			{
+				"imports": {
+					"three": "./build/three.module.js",
+					"three/addons/": "./jsm/"
+				}
+			}
+		</script>
+
+		<aside id="preview" hidden></aside><aside id="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden><button id="close-detail" aria-label="关闭作品详情">关闭 ×</button><div id="detail-content"></div></aside><div id="hint"><span>拖动旋转</span><span>滚轮缩放</span><span><kbd>Space</kbd> 弥散</span><span>双击涟漪</span><span>长按聚焦</span><button id="nav-view-reset" type="button"><kbd>R</kbd> 视角复位</button></div>
+<dialog id="work-index" class="utility-panel" aria-labelledby="index-title">
+  <div class="panel-heading"><h1 id="index-title">Index <small>作品目录</small></h1><button type="button" data-close aria-label="关闭作品目录">×</button></div>
+  <ol id="work-list"></ol>
+</dialog>
+<dialog id="about" class="utility-panel" aria-labelledby="about-title">
+  <div class="panel-heading"><h1 id="about-title">About <small>创作者档案</small></h1><button type="button" data-close aria-label="关闭创作者档案">×</button></div>
+  <dl class="profile-fields">
+    <div><dt>创作者简介</dt><dd></dd></div>
+    <div><dt>兴趣与探索领域</dt><dd></dd></div>
+    <div><dt>技术能力</dt><dd></dd></div>
+    <div><dt>创作时间轴</dt><dd></dd></div>
+    <div><dt>联系方式</dt><dd></dd></div>
+  </dl>
+  <footer class="credits">空间布局源自 <a href="https://threejs.org/examples/#css3d_periodictable" target="_blank" rel="noopener">Three.js CSS3D Periodic Table</a> · <a href="./LICENSE">MIT 许可证</a></footer>
+</dialog>
+<p id="playground-hint" hidden>点击实验元素查看详情 · Esc 返回作品空间</p>
+<section id="time-machine" aria-label="创作时间机器" hidden>
+  <div class="time-heading">
+    <button id="time-play" type="button">播放</button>
+    <label for="time-range" id="time-date"></label>
+    <button id="time-now" type="button">回到今天</button>
+    <button id="time-exit" type="button">退出</button>
+  </div>
+  <input id="time-range" type="range" step="1" aria-label="创作历史日期">
+  <div class="time-ends"><span id="time-start"></span><span id="time-end"></span></div>
+  <p id="time-event" aria-live="polite"></p>
+  <p id="time-note"></p>
+</section>
+<section id="cemetery-hud" aria-label="Project Cemetery" hidden>
+  <strong>Project Cemetery</strong>
+  <span id="cemetery-stats" aria-live="polite"></span>
+
+  <button id="cemetery-restarts" type="button" aria-haspopup="dialog">复活清单</button>
+  <p id="cemetery-message"></p>
+</section>
+<dialog id="cemetery-dialog" class="utility-panel" aria-labelledby="cemetery-dialog-title">
+  <div class="panel-heading"><h1 id="cemetery-dialog-title"></h1><button id="cemetery-close" type="button" aria-label="关闭">×</button></div>
+  <div id="cemetery-dialog-content"></div>
+</dialog>
+<div id="records-background" hidden>
+  <button id="records-background-toggle" type="button"></button>
+  <button id="records-background-stop" type="button">结束后台播放</button>
+</div>
+<dialog id="records" aria-labelledby="records-heading">
+  <div class="r01-room">
+    <header class="r01-header">
+      <div class="immersive-plaque"><span>A² LAB / COLLECTIONS</span><h1 id="records-heading">Records R–01</h1></div>
+      <div class="r01-header-actions"><button id="records-close" type="button">‹ 返回 Explore</button></div>
+    </header>
+    <div class="r01-layout">
+      <section class="r01-bench" aria-label="R–01 唱片机">
+        <div id="r01-viewport" aria-label="唱片机三维视图">
+          <p id="r01-model-status" role="status">正在加载唱片机…</p>
+          <button id="r01-retry" type="button" hidden>重试加载模型</button>
+          <span class="r01-visitor" aria-hidden="true" hidden><i></i><b>✦</b></span>
+        </div>
+        <p class="r01-caption" id="r01-deck-status" aria-live="polite"></p>
+        <p class="r01-hint">拖动视角 · 滚轮或双指缩放 · 拖动唱臂与音量旋钮</p>
+      </section>
+      <div class="immersive-toolbar" aria-label="Records 工具">
+      <details class="immersive-drawer" name="records-tools">
+        <summary>唱片架</summary>
+        <aside class="r01-shelf immersive-panel">
+        <h2>唱片架 <span id="r01-count"></span></h2>
+        <div id="record-covers" class="r01-sleeves"></div>
+        <p id="records-status" role="status"></p>
+        <div id="records-player" hidden>
+          <h3 id="record-title"></h3>
+          <div class="r01-time"><span id="record-clock">0:00</span><input id="record-seek" type="range" min="0" max="0" step=".1" aria-label="播放进度" disabled><span id="record-duration">0:00</span></div>
+          <div class="r01-transport">
+            <button id="record-prev" type="button" aria-label="上一首">‹</button>
+            <button id="record-play" type="button">播放</button>
+            <button id="record-next" type="button" aria-label="下一首">›</button>
+            <button id="record-loop" type="button" aria-pressed="false">循环</button>
+            <button id="record-bg" type="button" aria-pressed="false">后台播放</button>
+          </div>
+          <p id="record-current-lyric" hidden></p>
+          <canvas id="record-spectrum" width="240" height="26" aria-hidden="true"></canvas>
+          <details><summary>档案与歌词</summary><p id="record-meta"></p><p id="record-inspiration"></p><pre id="record-lyrics"></pre></details>
+        </div>
+        </aside>
+      </details>
+      <details class="immersive-drawer" name="records-tools">
+        <summary>操作</summary>
+        <div class="immersive-panel">
+          <div class="r01-views" aria-label="观察视角">
+            <button type="button" data-view="studio" aria-pressed="true">展台</button>
+            <button type="button" data-view="front" aria-pressed="false">正面</button>
+            <button type="button" data-view="side" aria-pressed="false">侧面</button>
+            <button type="button" data-view="back" aria-pressed="false">背面</button>
+            <button type="button" data-view="top" aria-pressed="false">俯视</button>
+          </div>
+        <div class="r01-console" aria-label="机械操作">
+          <button id="r01-power" type="button" aria-pressed="false">电源</button>
+          <button id="r01-lid" type="button" aria-expanded="true" aria-controls="r01-viewport">合上防尘盖</button>
+          <button id="r01-mount" type="button">取下唱片</button>
+          <button id="r01-cue" type="button">移入唱臂</button>
+          <button id="r01-park" type="button">收回唱臂</button>
+          <label>音量 <input id="r01-volume" type="range" value="0.65" min="0" max="1" step=".01"></label>
+        </div>
+        </div>
+      </details>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="lens" aria-labelledby="lens-title">
+  <header class="lens-header">
+    <h1 id="lens-title">Lens</h1>
+    <div><button id="lens-close" type="button">返回 A² Lab</button></div>
+  </header>
+<section class="device-exhibit" id="buncam" aria-labelledby="buncam-title">
+  <div class="device-heading">
+    <div class="immersive-plaque"><p>Lavender Edition</p><h2 id="buncam-title">BunCam 01</h2></div>
+  </div>
+  <div class="device-viewport" id="buncam-viewport">
+    <p class="device-model-status" id="buncam-status" role="status">正在载入 BunCam 01…</p>
+    <button class="device-retry" id="buncam-retry" type="button" hidden>重试</button>
+  </div>
+  <p id="buncam-feedback" class="device-hint" role="status">虚拟取景场景</p>
+  <p class="device-hint">拖动旋转视角 · 滚轮或双指缩放 · 可直接操作实体按键</p>
+</section>
+<div class="immersive-toolbar" aria-label="Lens 工具">
+  <details class="immersive-drawer" name="lens-tools">
+    <summary>操作</summary>
+    <div class="immersive-panel">
+    <div class="device-angles" aria-label="观察角度">
+      <button type="button" data-buncam-view="front" aria-pressed="true">正面</button>
+      <button type="button" data-buncam-view="side" aria-pressed="false">侧面</button>
+      <button type="button" data-buncam-view="back" aria-pressed="false">背面</button>
+      <button type="button" data-buncam-view="top" aria-pressed="false">俯视</button>
+    </div>
+  <div class="device-operations" aria-label="相机实体操作">
+    <button type="button" data-buncam-part="Power" aria-pressed="true">电源</button>
+    <button type="button" data-buncam-part="Display">收起翻转屏</button>
+    <button type="button" data-buncam-part="Shutter">拍摄</button>
+    <button type="button" data-buncam-part="Mode">模式盘 · A</button>
+    <button type="button" id="buncam-focus">半按对焦</button>
+    <button type="button" id="buncam-replay" aria-pressed="false">照片回放</button>
+    <label>模拟变焦 <input id="buncam-zoom" type="range" min="1" max="3" value="1" step=".1"></label>
+  </div>
+  <div class="device-operations" id="buncam-library" hidden>
+    <button type="button" id="buncam-prev">上一张</button>
+    <button type="button" id="buncam-next">下一张</button>
+    <label>回放放大 <input id="buncam-magnify" type="range" min="1" max="3" value="1" step=".1"></label>
+  </div>
+  <details class="device-settings"><summary>相机设置</summary>
+    <label>模拟曝光 <input id="buncam-exposure" type="range" min="-1" max="1" value="0" step=".1"></label>
+    <label><input id="buncam-sound" type="checkbox" checked>快门音效</label>
+  </details>
+    </div>
+  </details>
+  <details class="immersive-drawer" name="lens-tools" data-default-open open>
+      <summary>摄影档案</summary>
+      <section id="lens-gallery" class="immersive-panel">
+        <button type="button" id="lens-expand" aria-pressed="false">完整档案</button>  <p id="lens-status" role="status"></p>
+  <p id="lens-empty">暂无已发布照片。</p>
+  <section id="lens-library" hidden>
+    <div class="lens-tools">
+      <nav id="lens-layouts" aria-label="摄影展示模式">
+        <button type="button" data-mode="film" aria-pressed="true">Film</button>
+        <button type="button" data-mode="orbit" aria-pressed="false">Orbit</button>
+        <button type="button" data-mode="gallery" aria-pressed="false">Gallery</button>
+      </nav>
+      <details class="lens-filter-panel"><summary>筛选</summary><div class="lens-filters">
+        <label>相册 <select id="lens-album"><option value="">全部</option></select></label>
+        <label>起始 <input id="lens-from" type="date"></label>
+        <label>截止 <input id="lens-to" type="date"></label>
+        <button id="lens-clear" type="button">清除筛选</button>
+      </div>
+    </details></div>
+    <div id="lens-filmstrip" aria-label="照片胶片带"></div>
+    <div id="lens-stage" aria-label="摄影空间"></div>
+    <div id="lens-browse"><button id="lens-prev" type="button" aria-label="向前浏览">←</button><span id="lens-position"></span><button id="lens-next" type="button" aria-label="向后浏览">→</button></div>
+  </section>
+
+      </section>
+    </details>
+</div>
+  <section id="lens-view" aria-label="全屏欣赏" hidden>
+    <header class="lens-header">
+      <button id="lens-back" type="button">← 返回档案馆</button>
+      <div><button id="lens-view-prev" type="button" aria-label="上一张照片">←</button><button id="lens-view-next" type="button" aria-label="下一张照片">→</button><label>缩放 <input id="lens-zoom" type="range" min="1" max="4" value="1" step=".1"></label><button id="lens-details" type="button" aria-expanded="false">摄影参数</button></div>
+    </header>
+    <div id="lens-photo-scroll"><img id="lens-photo" alt=""></div>
+    <p id="lens-caption"></p>
+    <form id="lens-edit" hidden>
+      <div id="lens-fields"></div>
+      <p id="lens-edit-status" role="status"></p>
+      <button id="lens-export" type="button">导出公开副本</button>
+    </form>
+  </section>
+</dialog>
+<dialog id="mini-computer" aria-labelledby="mini-title">
+  <section class="device-exhibit">
+    <div class="device-heading">
+      <div class="immersive-plaque"><p>A² Lab · Mini OS</p><h2 id="mini-title">Mini Computer</h2></div>
+      <div class="device-header-actions"><button type="button" id="mini-close">‹ 返回 Explore</button></div>
+    </div>
+    <div class="device-viewport" id="mini-viewport">
+      <p class="device-model-status" id="mini-status" role="status">正在载入 Mini Computer…</p>
+      <button class="device-retry" id="mini-retry" type="button" hidden>重试</button>
+    </div>
+    <div class="immersive-toolbar" aria-label="Mini Computer 工具">
+      <button type="button" id="mini-focus" aria-pressed="false">操作屏幕</button>
+      <details class="immersive-drawer" name="mini-tools">
+        <summary>操作</summary>
+        <div class="immersive-panel">
+      <div class="device-angles" aria-label="观察角度">
+        <button type="button" data-mini-view="front" aria-pressed="true">正面</button>
+        <button type="button" data-mini-view="side" aria-pressed="false">侧面</button>
+        <button type="button" data-mini-view="back" aria-pressed="false">背面</button>
+        <button type="button" data-mini-view="top" aria-pressed="false">俯视</button>
+        <button type="button" data-mini-view="focus" aria-pressed="false">靠近屏幕</button>
+      </div>
+    <div class="device-operations" aria-label="Mini Computer 操作">
+      <button type="button" id="mini-power" aria-pressed="true">电源</button>
+      <label>打开应用 <select id="mini-app"><option value="">选择应用</option>
+        <option>Gallery</option><option>Music</option><option>Projects</option><option>Archive</option><option>About</option><option>Secret</option><option>Settings</option><option>Finder</option>
+      </select></label>
+    </div>
+        </div>
+      </details>
+    </div>
+    <p id="mini-feedback" class="device-hint" role="status"></p>
+    <p class="device-hint">拖动旋转视角 · 滚轮或双指缩放 · 可直接按下机身电源和实体按键</p>
+  </section>
+</dialog>
+<dialog id="maker" aria-labelledby="maker-title">
+  <header class="maker-header"><h1 id="maker-title">Maker Studio · 虚拟 A1</h1><nav aria-label="工坊视图">
+    <button id="maker-printer-tab" type="button" aria-pressed="true">虚拟 A1 Combo</button>
+    <button id="maker-collection-tab" type="button" aria-pressed="false">My Print Collection</button>
+    <button id="maker-models-tab" type="button" aria-pressed="false">Model Library</button>
+    <button id="maker-close" type="button">返回 A² Lab</button>
+  </nav></header>
+  <section id="maker-printer" class="maker-printer">
+    <div id="maker-stage" aria-label="A1 三维模型，拖动旋转，滚轮缩放"><p id="maker-render-status" role="status"></p></div>
+    <aside class="maker-controls">
+      <p class="maker-kicker">BAMBU LAB A1 COMBO · AMS LITE</p>
+      <h2 id="combo-model-title">螺旋纹小花器</h2>
+      <p id="combo-job-note">演示模型 · 模拟路径与层高</p>
+      <label for="combo-job">演示任务</label>
+      <select id="combo-job"><option value="single">单色 · 螺旋纹小花器</option><option value="dual">双色 · 条纹笔筒</option></select>
+      <div id="combo-slots" role="group" aria-label="AMS lite 耗材槽位"></div>
+      <div class="combo-assignments"><label for="combo-first">主色槽</label><select id="combo-first"></select>
+      <label for="combo-second" id="combo-second-label" hidden>辅色槽</label><select id="combo-second" hidden></select></div>
+      <p id="combo-current" aria-live="polite">当前耗材：—</p>
+      <div class="maker-meter"><span id="maker-state" role="status">待开始</span><output id="maker-percent" for="maker-progress">0%</output></div>
+      <progress id="maker-progress" aria-label="模拟打印进度" max="1" value="0"></progress>
+      <p id="maker-layer">0 / 36 层</p>
+      <div class="maker-actions"><button id="maker-start" type="button">开始打印</button><button id="maker-pause" type="button" disabled>暂停</button><button id="maker-cancel" type="button" disabled>取消</button></div>
+      <button id="maker-reset" type="button">恢复默认视角</button>
+      <p class="maker-footnote">拖动旋转 · 滚轮缩放 · 点击料盘改色。仅为可视化模拟，不读取真实切片或 G-code。</p>
+    </aside>
+  </section>
+  <section id="maker-collection" hidden>
+    <div class="maker-header maker-shelf-header"><div><h2>实体打印收藏</h2><p>真实成品照片。目前没有已发布内容。</p></div>
+</div>
+    <p id="maker-empty">展示架还是空的。目前没有已发布内容。</p>
+    <div id="maker-shelf" aria-label="打印收藏展示架"></div>
+    <section id="maker-exhibit" aria-labelledby="maker-exhibit-title" hidden>
+      <button id="maker-exhibit-close" type="button">← 返回展示架</button>
+      <h3 id="maker-exhibit-title"></h3>
+      <figure><img id="maker-exhibit-image" alt=""><figcaption id="maker-exhibit-counter"></figcaption></figure>
+      <div class="maker-actions"><button id="maker-photo-prev" type="button">上一张</button><button id="maker-photo-next" type="button">下一张</button></div>
+      <dl id="maker-exhibit-fields"></dl>
+    </section>
+  </section>
+  <section id="maker-models" hidden>
+<p id="model-status" role="status"></p>    <p id="model-empty">还没有收藏模型。目前没有已发布内容。</p>
+    <div id="model-workspace" hidden>
+      <div>
+        <div id="model-strip" aria-label="已收藏模型"></div>
+        <div id="model-stage" aria-label="模型三维预览"></div>
+        <div class="model-view-actions">
+          <label>预览材质 <select id="model-material"><option value="clay">雾紫</option><option value="silver">银色</option><option value="original">原模型材质</option></select></label>
+          <button id="model-reset" type="button">恢复默认视角</button>
+        </div>
+      </div>
+      <form id="model-form">
+        <label>名称 <input name="title" required maxlength="120"></label>
+        <label>创作日期 <input name="date" type="date"></label>
+        <label>来源 <input name="source" maxlength="500"></label>
+        <label>创作归属 <select name="ownership"><option value="">未填写</option><option>Original · 原创</option><option>Remix · 改造</option><option>Third-party · 他人作品</option></select></label>
+        <label>创作说明 <textarea name="notes" rows="2" maxlength="5000"></textarea></label>
+        <label>朝向 <input name="yaw" type="range" min="-180" max="180" value="0" step="5" aria-label="朝向"><output id="model-yaw">0°</output></label>
+        <label>翻转 <select name="tilt"><option value="0">原朝向</option><option value="90">俯仰 +90°</option><option value="-90">俯仰 −90°</option><option value="180">上下翻转</option></select></label>
+        <label>关联成品照 <select name="printId"><option value="">未关联</option></select></label>
+        <figure id="model-linked" hidden><img id="model-linked-image" alt=""><figcaption id="model-linked-title"></figcaption></figure>
+        <div class="maker-actions">
+<button id="model-placement" type="button">放上打印平台</button></div>      </form>
+    </div>
+  </section>
+</dialog>
+<script type="module" src="v12-nav/navigation.js"></script>
+<script type="module" src="v13/maker.js"></script>
+<script type="module" src="v11/lens.js"></script>
+
+<script type="module" src="v12-nav/main.js">
+
+		</script>
+	<script type="module" src="v16/records.js"></script>
+<script type="module" src="v16/buncam.js"></script>
+<script type="module" src="v16/mini.js"></script>
+</body>
+</html>

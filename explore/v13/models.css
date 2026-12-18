@@ -1,0 +1,23 @@
+#maker-models { margin-top: 24px; }
+.model-tools { display: flex; align-items: center; gap: 12px; }
+#model-status { color: var(--secondary); font-size: 12px; }
+#model-status:empty { display: none; }
+#model-empty { margin: 21vh auto; text-align: center; color: var(--secondary); }
+#model-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 325px); align-items: start; gap: 24px; }
+#model-strip { display: flex; gap: 8px; overflow: auto; padding: 6px 4px; }
+#model-strip button { flex: none; max-width: 115px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#model-strip img { display: block; margin: auto; object-fit: contain; width: 71px; height: 46px; }
+#model-stage { height: clamp(320px, 54vh, 690px); background: radial-gradient(ellipse, #2c223d70, transparent 70%); }
+#model-stage canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.model-view-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--secondary); }
+#model-form { padding: 12px 0 0; }
+#model-form label { display: grid; grid-template-columns: 82px minmax(0, 1fr); align-items: center; gap: 6px; margin-bottom: 6px; font-size: 12px; }
+#model-form label output { grid-column: 2; color: var(--secondary); font-size: 10px; }
+#model-form [name=yaw] { accent-color: var(--accent); }
+#model-linked { margin: 8px 0; color: var(--secondary); font-size: 11px; }
+#model-linked img { display: block; max-width: 100%; max-height: 100px; margin-bottom: 3px; }
+#model-delete-confirm { color: var(--accent); font-size: 12px; }
+@media (max-width: 760px) {
+  #model-workspace { grid-template-columns: 1fr; gap: 10px; }
+  #model-stage { height: min(50vh, 400px); }
+}
